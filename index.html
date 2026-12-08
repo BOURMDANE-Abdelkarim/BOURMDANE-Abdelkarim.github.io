@@ -2,28 +2,1245 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio – Ingénieur Systèmes Embarqués</title>
-  <style>
-    body {
-      background: #0b1729;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 80px 20px;
-    }
-    h1 { color: #58d7ed; }
-    p { font-size: 18px; }
-  </style>
-</head>
-<body>
-  <h1>Ingénieur en systèmes embarqués</h1>
-  <h2>FPGA • RTL • Logiciel embarqué</h2>
-  <p>C / C++ • Python • VHDL • SystemVerilog • RISC-V</p>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio d'Abdelkarim Bourmdane, ingénieur conception FPGA, RTL et systèmes embarqués.">
+<title>Abdelkarim Bourmdane | Portfolio ingénieur FPGA</title>
 
-  <h2>Mes projets techniques</h2>
-  <p>Conception numérique, intégration matériel/logiciel,
-     vérification et validation de systèmes embarqués.</p>
+<style>
+:root {
+  --bg: #071321;
+  --panel: #102238;
+  --panel2: #142b43;
+  --line: #28415c;
+  --text: #edf6ff;
+  --muted: #afc4d7;
+  --accent: #61dfdf;
+  --green: #64e6bb;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.7;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 0 24px;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(7,19,33,.96);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.brand {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.brand span { color: var(--accent); }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+nav a {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+nav a:hover { color: var(--accent); }
+
+.hero {
+  padding: 95px 0 75px;
+  background:
+    radial-gradient(
+      ellipse at 82% 10%,
+      #18415b 0%,
+      transparent 50%
+    ),
+    var(--bg);
+}
+
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--green);
+  border: 1px solid #285e53;
+  background: #102d2b;
+  padding: 8px 15px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+}
+
+.eyebrow {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 30px;
+}
+
+h1 {
+  font-size: clamp(36px, 5.3vw, 65px);
+  line-height: 1.12;
+  margin: 18px 0;
+  max-width: 930px;
+}
+
+h1 span { color: var(--accent); }
+
+.intro {
+  max-width: 780px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.targets {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 32px 0;
+  max-width: 850px;
+}
+
+.target {
+  padding: 15px 18px;
+  border: 1px solid var(--line);
+  background: rgba(17,39,61,.85);
+  border-radius: 12px;
+}
+
+.target:before {
+  content: "— ";
+  color: var(--accent);
+  font-weight: 900;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: 9px;
+  font-weight: 700;
+  border: 1px solid var(--accent);
+  transition: .2s;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #071321;
+}
+
+.btn.secondary {
+  color: var(--accent);
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+section {
+  padding: 75px 0;
+  scroll-margin-top: 95px;
+}
+
+.section-label {
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+h2 {
+  font-size: clamp(27px, 4vw, 39px);
+  margin: 9px 0 15px;
+  line-height: 1.25;
+}
+
+.section-intro {
+  color: var(--muted);
+  max-width: 780px;
+  margin-bottom: 30px;
+}
+
+.card {
+  padding: 28px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.experience {
+  border-left: 4px solid var(--accent);
+}
+
+.overline {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+h3 {
+  font-size: 23px;
+  line-height: 1.3;
+  margin: 8px 0 12px;
+}
+
+h4 {
+  margin: 25px 0 10px;
+  color: #fff;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+p { margin: 12px 0; }
+
+ul {
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+li { margin-bottom: 9px; }
+
+strong { color: #fff; }
+
+.tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.tag {
+  color: #a7f3f1;
+  background: #1d4054;
+  border: 1px solid #2d6070;
+  padding: 5px 11px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.media {
+  position: relative;
+  min-height: 210px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background:
+    linear-gradient(135deg,#10263a,#1b3d56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  color: var(--muted);
+}
+
+.media img {
+  width: 100%;
+  height: 235px;
+  display: block;
+  object-fit: cover;
+}
+
+.media .placeholder {
+  padding: 25px;
+}
+
+.media .placeholder span {
+  display: block;
+  font-size: 36px;
+  margin-bottom: 9px;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.project-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  overflow: hidden;
+}
+
+.project-card .content { padding: 25px; }
+
+.project-card p {
+  color: var(--muted);
+}
+
+.project-card .media {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+details {
+  margin-top: 20px;
+  padding: 17px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+details[open] summary {
+  margin-bottom: 15px;
+}
+
+details .media-grid {
+  margin-top: 15px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.skills-grid h3 { font-size: 18px; }
+
+.skill-list {
+  color: var(--muted);
+}
+
+.timeline {
+  display: grid;
+  gap: 18px;
+}
+
+.video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #081524;
+}
+
+.video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+footer {
+  padding: 28px 0;
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 780px) {
+  .hero { padding: 65px 0; }
+  .targets,
+  .projects,
+  .skills-grid,
+  .media-grid {
+    grid-template-columns: 1fr;
+  }
+  .card { padding: 20px; }
+  nav { gap: 10px; }
+  nav a { font-size: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+  <div class="container nav">
+    <a class="brand" href="#accueil">
+      ABDELKARIM<span>.</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="#experience">Expérience</a>
+      <a href="#projets">Projets</a>
+      <a href="#competences">Compétences</a>
+      <a href="#formation">Formation</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ACCUEIL -->
+<section id="accueil" class="hero">
+  <div class="container">
+
+    <div class="availability">
+      <span class="dot"></span>
+      Disponible immédiatement
+    </div>
+
+    <div class="eyebrow">
+      Abdelkarim Bourmdane
+    </div>
+
+    <h1>
+      Ingénieur conception
+      <span>FPGA & systèmes embarqués</span>
+    </h1>
+
+    <p class="intro">
+      Diplômé de Grenoble INP – Phelma,
+      spécialisé en électronique numérique,
+      intégration SoC et développement embarqué.
+      Expérience au CEA-LIST en conception RTL,
+      intégration RISC-V et vérification fonctionnelle.
+    </p>
+
+    <h3>Domaines de postes recherchés</h3>
+
+    <div class="targets">
+      <div class="target">
+        Conception FPGA / RTL – VHDL et SystemVerilog
+      </div>
+      <div class="target">
+        Vérification et validation FPGA / ASIC / SoC
+      </div>
+      <div class="target">
+        Développement logiciel embarqué C / C++
+      </div>
+      <div class="target">
+        Systèmes embarqués temps réel et intégration HW/SW
+      </div>
+    </div>
+
+    <div class="actions">
+      <a href="#experience" class="btn primary">
+        Découvrir mon expérience
+      </a>
+
+      <a href="#projets" class="btn secondary">
+        Explorer mes projets
+      </a>
+
+      <a href="docs/cv.pdf"
+         class="btn secondary"
+         target="_blank">
+        Consulter mon CV
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE PROFESSIONNELLE -->
+<section id="experience">
+  <div class="container">
+
+    <div class="section-label">
+      Parcours professionnel
+    </div>
+
+    <h2>Expérience professionnelle</h2>
+
+    <p class="section-intro">
+      Une expérience de recherche et développement
+      au croisement de la conception numérique,
+      de la sécurité matérielle et des systèmes embarqués.
+    </p>
+
+    <article class="card experience">
+
+      <div class="overline">
+        CEA-LIST · Stage de fin d'études
+      </div>
+
+      <h3>
+        Conception et validation FPGA / SoC
+      </h3>
+
+      <div class="meta">
+        Mars 2026 – Août 2026 · 6 mois
+        · CEA-LIST / DSCIN / LFIM
+      </div>
+
+      <h4>Projet</h4>
+
+      <p>
+        <strong>
+          Intégration et validation d'un coprocesseur
+          cryptographique SHA-3 dans un SoC RISC-V.
+        </strong>
+      </p>
+
+      <p>
+        Le projet consistait à intégrer un accélérateur
+        cryptographique SHA-3 sécurisé au sein d'un
+        système sur puce RISC-V 32 bits, déployé
+        sur FPGA Xilinx Kintex-7.
+      </p>
+
+      <p>
+        Les travaux portaient sur l'interface
+        matériel/logiciel, la conception RTL,
+        la simulation, le débogage et la validation
+        fonctionnelle de l'ensemble.
+      </p>
+
+      <h4>Mes réalisations</h4>
+
+      <ul>
+        <li>
+          Intégration du coprocesseur SHA-3
+          dans une architecture SoC RISC-V 32 bits.
+        </li>
+
+        <li>
+          Conception en SystemVerilog d'un
+          <strong>wrapper OBI</strong>
+          assurant la communication entre
+          le processeur et l'accélérateur.
+        </li>
+
+        <li>
+          Développement d'un
+          <strong>pilote C embarqué</strong>
+          permettant au processeur de
+          configurer et piloter le coprocesseur.
+        </li>
+
+        <li>
+          Intégration d'un mécanisme de
+          masquage matériel et d'un distributeur
+          d'aléa, avec une réduction de 50 %
+          des besoins en données aléatoires.
+        </li>
+
+        <li>
+          Développement d'un pont de débogage
+          <strong>UART–AXI–OBI</strong>
+          et d'outils Python permettant
+          d'accéder aux registres du SoC.
+        </li>
+
+        <li>
+          Validation fonctionnelle par
+          <strong>co-simulation HW/SW
+          sous Siemens QuestaSim</strong>,
+          à partir de vecteurs de test NIST.
+        </li>
+
+        <li>
+          Analyse des simulations,
+          débogage et évaluation
+          de fuites par canaux auxiliaires.
+        </li>
+
+        <li>
+          Synthèse FPGA sous Vivado
+          et analyse des ressources matérielles
+          et de la latence.
+        </li>
+      </ul>
+
+      <h4>Technologies utilisées</h4>
+
+      <div class="tags">
+        <span class="tag">SystemVerilog</span>
+        <span class="tag">VHDL</span>
+        <span class="tag">C embarqué</span>
+        <span class="tag">Python</span>
+        <span class="tag">RISC-V</span>
+        <span class="tag">SoC</span>
+        <span class="tag">FPGA Kintex-7</span>
+        <span class="tag">Genesys 2</span>
+        <span class="tag">OBI</span>
+        <span class="tag">AXI</span>
+        <span class="tag">UART</span>
+        <span class="tag">QuestaSim</span>
+        <span class="tag">Vivado</span>
+        <span class="tag">Git</span>
+        <span class="tag">SHA-3</span>
+      </div>
+
+      <h4>Illustrations du projet</h4>
+
+      <p class="small">
+        Les images ci-dessous seront affichées
+        automatiquement lorsque les fichiers
+        correspondants seront ajoutés sur GitHub.
+      </p>
+
+      <div class="media-grid">
+
+        <div class="media">
+          <img
+            src="images/sha3-1.jpg"
+            alt="Architecture FPGA et SoC RISC-V"
+            loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+          <div class="placeholder" hidden>
+            <span>▣</span>
+            Architecture du SoC RISC-V
+            <br>
+            <small>images/sha3-1.jpg</small>
+          </div>
+        </div>
+
+        <div class="media">
+          <img
+            src="images/sha3-2.jpg"
+            alt="Résultats de simulation RTL"
+            loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+          <div class="placeholder" hidden>
+            <span>⌁</span>
+            Simulation RTL / QuestaSim
+            <br>
+            <small>images/sha3-2.jpg</small>
+          </div>
+        </div>
+
+      </div>
+
+      <details>
+        <summary>
+          Voir la galerie technique détaillée
+        </summary>
+
+        <p>
+          Cette galerie peut présenter
+          l'architecture matérielle,
+          les interfaces de communication,
+          le flot de vérification
+          et les résultats de validation.
+        </p>
+
+        <div class="media-grid">
+
+          <div class="media">
+            <img src="images/sha3-3.jpg"
+                 alt="Interface de débogage"
+                 loading="lazy"
+                 onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+            <div class="placeholder" hidden>
+              <span>⌘</span>
+              Interface UART–AXI–OBI
+              <br><small>images/sha3-3.jpg</small>
+            </div>
+          </div>
+
+          <div class="media">
+            <img src="images/sha3-4.jpg"
+                 alt="Analyse FPGA"
+                 loading="lazy"
+                 onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+            <div class="placeholder" hidden>
+              <span>▥</span>
+              Synthèse et validation FPGA
+              <br><small>images/sha3-4.jpg</small>
+            </div>
+          </div>
+
+        </div>
+
+        <p class="small">
+          Remarque : seules des illustrations
+          autorisées et non confidentielles
+          doivent être publiées.
+        </p>
+
+      </details>
+
+    </article>
+  </div>
+</section>
+
+<!-- PROJETS UNIVERSITAIRES -->
+<section id="projets">
+  <div class="container">
+
+    <div class="section-label">
+      Réalisations techniques
+    </div>
+
+    <h2>Mes projets universitaires</h2>
+
+    <p class="section-intro">
+      Des projets de conception numérique,
+      de traitement d'image et de développement
+      embarqué temps réel.
+    </p>
+
+    <div class="projects">
+
+      <!-- PROJET PROJECTION MAPPING -->
+      <article class="project-card">
+
+        <div class="media">
+          <img
+            src="images/projection-1.jpg"
+            alt="Projection Mapping sur FPGA"
+            loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+          <div class="placeholder" hidden>
+            <span>▧</span>
+            Projection Mapping
+            <br>
+            <small>ARM / FPGA / OpenCV</small>
+          </div>
+        </div>
+
+        <div class="content">
+
+          <div class="overline">
+            Traitement d'image · FPGA
+          </div>
+
+          <h3>
+            Projection Mapping sur Zybo Z7
+          </h3>
+
+          <p>
+            Projet de traitement d'image
+            par homographie sur plateforme
+            Zynq ARM/FPGA, associant
+            calcul logiciel et accélération matérielle.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">OpenCV</span>
+            <span class="tag">Zynq</span>
+            <span class="tag">C++</span>
+            <span class="tag">HLS</span>
+            <span class="tag">Vivado</span>
+          </div>
+
+          <details>
+            <summary>
+              Consulter le projet détaillé
+            </summary>
+
+            <h4>Objectif</h4>
+
+            <p>
+              Calculer des transformations
+              géométriques pour corriger
+              une projection d'image et
+              participer à son intégration
+              dans une chaîne de traitement FPGA.
+            </p>
+
+            <h4>Mes contributions</h4>
+
+            <ul>
+              <li>
+                Étude mathématique des homographies.
+              </li>
+              <li>
+                Développement Python/OpenCV
+                pour calculer les transformations.
+              </li>
+              <li>
+                Détection de points caractéristiques
+                sur un damier de calibration.
+              </li>
+              <li>
+                Acquisition d'images caméra
+                et validation de la correction
+                géométrique.
+              </li>
+              <li>
+                Participation à la validation
+                de la chaîne logiciel/matériel.
+              </li>
+            </ul>
+
+            <h4>Travaux de l'équipe</h4>
+
+            <p>
+              Le projet collectif incluait
+              la synthèse HLS en C++,
+              les communications UART/AXI
+              et le traitement en virgule fixe
+              sur FPGA, jusqu'à l'affichage HDMI.
+            </p>
+
+            <h4>Galerie</h4>
+
+            <div class="media-grid">
+
+              <div class="media">
+                <img
+                  src="images/projection-2.jpg"
+                  alt="Calcul des homographies"
+                  loading="lazy"
+                  onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+                <div class="placeholder" hidden>
+                  Résultat de calibration
+                  <br><small>projection-2.jpg</small>
+                </div>
+              </div>
+
+              <div class="media">
+                <img
+                  src="images/projection-3.jpg"
+                  alt="Démonstration Projection Mapping"
+                  loading="lazy"
+                  onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+                <div class="placeholder" hidden>
+                  Démonstration FPGA
+                  <br><small>projection-3.jpg</small>
+                </div>
+              </div>
+
+            </div>
+
+          </details>
+        </div>
+      </article>
+
+      <!-- PROJET FIR -->
+      <article class="project-card">
+
+        <div class="media">
+          <img
+            src="images/fir-1.jpg"
+            alt="Conception et vérification filtre FIR"
+            loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+          <div class="placeholder" hidden>
+            <span>⌁</span>
+            Filtre numérique FIR
+            <br>
+            <small>VHDL / RTL / ASIC</small>
+          </div>
+        </div>
+
+        <div class="content">
+
+          <div class="overline">
+            Conception numérique · RTL
+          </div>
+
+          <h3>
+            Conception et vérification
+            d'un filtre FIR
+          </h3>
+
+          <p>
+            Implémentation RTL d'un filtre
+            numérique en VHDL, vérification
+            par simulation fonctionnelle
+            et mise en œuvre d'un flot ASIC.
+          </p>
+
+          <div class="tags">
+            <span class="tag">VHDL</span>
+            <span class="tag">RTL</span>
+            <span class="tag">Testbench</span>
+            <span class="tag">ASIC</span>
+          </div>
+
+          <details>
+            <summary>
+              Consulter le projet détaillé
+            </summary>
+
+            <h4>Réalisations</h4>
+
+            <ul>
+              <li>
+                Conception d'une ROM
+                de coefficients.
+              </li>
+              <li>
+                Conception de l'accumulateur
+                et des registres à décalage.
+              </li>
+              <li>
+                Développement de bancs de test
+                avec scénarios fonctionnels
+                et aléatoires.
+              </li>
+              <li>
+                Simulation et analyse
+                des résultats.
+              </li>
+              <li>
+                Synthèse ASIC,
+                placement-routage
+                et vérification temporelle.
+              </li>
+            </ul>
+
+            <h4>Galerie</h4>
+
+            <div class="media-grid">
+
+              <div class="media">
+                <img
+                  src="images/fir-2.jpg"
+                  alt="Chronogrammes VHDL"
+                  loading="lazy"
+                  onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+                <div class="placeholder" hidden>
+                  Chronogrammes VHDL
+                  <br><small>fir-2.jpg</small>
+                </div>
+              </div>
+
+              <div class="media">
+                <img
+                  src="images/fir-3.jpg"
+                  alt="Architecture du filtre FIR"
+                  loading="lazy"
+                  onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+                <div class="placeholder" hidden>
+                  Architecture RTL
+                  <br><small>fir-3.jpg</small>
+                </div>
+              </div>
+
+            </div>
+
+          </details>
+        </div>
+      </article>
+
+      <!-- VOITURE AUTONOME -->
+      <article class="project-card">
+
+        <div class="media">
+          <img
+            src="images/voiture-1.jpg"
+            alt="Véhicule autonome FreeRTOS"
+            loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+          <div class="placeholder" hidden>
+            <span>▰</span>
+            Véhicule autonome
+            <br>
+            <small>C / FreeRTOS / Temps réel</small>
+          </div>
+        </div>
+
+        <div class="content">
+
+          <div class="overline">
+            Logiciel embarqué · Temps réel
+          </div>
+
+          <h3>
+            Véhicule autonome sous FreeRTOS
+          </h3>
+
+          <p>
+            Développement d'un système
+            embarqué de suivi de piste,
+            de régulation de vitesse et
+            de commande de direction
+            sur microcontrôleur.
+          </p>
+
+          <div class="tags">
+            <span class="tag">C</span>
+            <span class="tag">FreeRTOS</span>
+            <span class="tag">NXP</span>
+            <span class="tag">PWM</span>
+            <span class="tag">Temps réel</span>
+          </div>
+
+          <details>
+            <summary>
+              Consulter le projet détaillé
+            </summary>
+
+            <h4>Réalisations</h4>
+
+            <ul>
+              <li>
+                Acquisition et traitement
+                des données caméra.
+              </li>
+              <li>
+                Filtrage du bruit et
+                détection des bords de piste.
+              </li>
+              <li>
+                Calcul de trajectoire et
+                asservissement de direction.
+              </li>
+              <li>
+                Commande moteur par PWM
+                et régulation de vitesse.
+              </li>
+              <li>
+                Gestion des tâches,
+                des priorités et des
+                contraintes temps réel
+                sous FreeRTOS.
+              </li>
+              <li>
+                Tests de validation
+                et calibrage sur piste.
+              </li>
+            </ul>
+
+            <h4>Galerie</h4>
+
+            <div class="media-grid">
+
+              <div class="media">
+                <img
+                  src="images/voiture-2.jpg"
+                  alt="Montage du véhicule"
+                  loading="lazy"
+                  onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+                <div class="placeholder" hidden>
+                  Montage embarqué
+                  <br><small>voiture-2.jpg</small>
+                </div>
+              </div>
+
+              <div class="media">
+                <img
+                  src="images/voiture-3.jpg"
+                  alt="Essai de suivi de piste"
+                  loading="lazy"
+                  onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+                <div class="placeholder" hidden>
+                  Tests sur piste
+                  <br><small>voiture-3.jpg</small>
+                </div>
+              </div>
+
+            </div>
+
+          </details>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMPETENCES -->
+<section id="competences">
+  <div class="container">
+
+    <div class="section-label">
+      Expertise technique
+    </div>
+
+    <h2>Compétences</h2>
+
+    <div class="skills-grid">
+
+      <div class="card">
+        <h3>Conception numérique</h3>
+        <p class="skill-list">
+          VHDL<br>
+          SystemVerilog<br>
+          RTL<br>
+          FPGA / SoC<br>
+          RISC-V<br>
+          AXI / OBI / UART
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Vérification et outils</h3>
+        <p class="skill-list">
+          Siemens QuestaSim<br>
+          Vivado / Vitis<br>
+          Simulation RTL<br>
+          Testbenches<br>
+          Co-simulation HW/SW<br>
+          Git
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Logiciel embarqué</h3>
+        <p class="skill-list">
+          C / C++<br>
+          Python<br>
+          FreeRTOS<br>
+          ARM<br>
+          OpenCV<br>
+          HLS / Catapult
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FORMATION -->
+<section id="formation">
+  <div class="container">
+
+    <div class="section-label">
+      Parcours académique
+    </div>
+
+    <h2>Formation et certifications</h2>
+
+    <div class="timeline">
+
+      <div class="card">
+        <div class="overline">2026</div>
+        <h3>
+          Diplôme d'ingénieur en systèmes embarqués
+        </h3>
+        <p>
+          Grenoble INP – Phelma
+        </p>
+        <p class="meta">
+          Mention Assez bien
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="overline">2024</div>
+        <h3>
+          Certification Linguaskill – Anglais
+        </h3>
+        <p class="meta">
+          Niveau B2
+        </p>
+      </div>
+
+    </div>
+
+    <h4>Langues</h4>
+
+    <div class="tags">
+      <span class="tag">Français – C2</span>
+      <span class="tag">Anglais – B2</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+
+    <div class="card">
+
+      <div class="section-label">
+        Échangeons
+      </div>
+
+      <h2>Vous avez une opportunité ?</h2>
+
+      <p class="intro">
+        Disponible immédiatement pour un poste
+        en conception FPGA, vérification numérique,
+        développement logiciel embarqué
+        ou intégration de systèmes.
+      </p>
+
+      <div class="actions">
+
+        <a
+          class="btn primary"
+          href="mailto:bourmdaneabdelkarim@gmail.com?subject=Opportunit%C3%A9%20professionnelle">
+          Me contacter par e-mail
+        </a>
+
+        <a
+          class="btn secondary"
+          href="docs/cv.pdf"
+          target="_blank">
+          Consulter mon CV
+        </a>
+
+      </div>
+
+      <p class="small">
+        Grenoble, France · Mobilité selon les opportunités
+      </p>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 Abdelkarim Bourmdane · Portfolio ingénieur
+    FPGA et systèmes embarqués
+  </div>
+</footer>
+
 </body>
 </html>
